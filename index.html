@@ -7,61 +7,122 @@
 <title>Find Your Saathi</title>
 
 <style>
+:root{
+ --bg:#0b0814;
+ --panel:#171124;
+ --purple:#a875f5;
+ --text:#fff;
+ --userBubble:#8952d9;
+ --saathiBubble:#29213a;
+ --chatBg:#100c1b;
+}
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;
+ margin:0;background:var(--bg);color:var(--text);
  font-family:Arial,sans-serif;
- color:white;
- background:radial-gradient(circle at top,#34205d,#100d1c 55%,#080710);
 }
+button,input,select{font:inherit}
+button{cursor:pointer}
 header{
- padding:22px 7%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:1px solid #ffffff20;
+ padding:17px 5%;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #ffffff20;
+ background:#100c1b;
 }
-.logo{font-size:22px;font-weight:bold;color:#d9baff}
-main{max-width:900px;margin:55px auto;padding:20px}
-.hero{text-align:center}
-h1{font-size:clamp(34px,7vw,58px);margin-bottom:12px}
+.logo{font-weight:bold;color:#d6baff;font-size:20px}
+nav{display:flex;gap:8px}
+nav button,.secondary{
+ background:#292039;color:white;border:1px solid #62468b;
+ padding:10px 13px;border-radius:9px;
+}
+main{max-width:900px;margin:auto;padding:22px}
 h1 span{color:#c69aff}
-p{color:#c9bfd8;line-height:1.6}
+p{color:#c9bfd8;line-height:1.5}
 .card{
- max-width:520px;margin:35px auto;padding:28px;
- background:#ffffff0c;
- border:1px solid #a77aff55;
- border-radius:22px;
- box-shadow:0 0 35px #8b4dff18;
+ max-width:550px;margin:25px auto;padding:25px;
+ background:var(--panel);border:1px solid #7652a5;
+ border-radius:20px;
 }
-label{display:block;margin:17px 0 8px;color:#e4d8ff}
+label{display:block;margin:16px 0 8px;color:#dfccff}
 input,select{
- width:100%;padding:14px;border-radius:10px;
- border:1px solid #75569b;background:#171224;
- color:white;font-size:16px;
+ width:100%;padding:13px;border-radius:9px;
+ border:1px solid #75569b;background:#100c1b;color:white;
 }
-input[type=file]{font-size:13px}
-button{
- width:100%;padding:15px;margin-top:20px;
- border:0;border-radius:12px;
- background:linear-gradient(90deg,#8952d9,#c18cff);
- color:white;font-weight:bold;font-size:16px;
- cursor:pointer;
+.primary{
+ width:100%;padding:14px;margin-top:18px;border:0;
+ border-radius:10px;background:linear-gradient(90deg,#8952d9,#c18cff);
+ color:white;font-weight:bold;
 }
-#preview{
- display:none;width:140px;height:140px;
- object-fit:cover;border-radius:50%;
- margin:18px auto;border:3px solid #bd91ff;
-}
-#result{
- display:none;text-align:center;margin-top:28px;
- padding-top:20px;border-top:1px solid #ffffff25;
-}
-#result img{
- width:150px;height:150px;object-fit:cover;
+#preview,#profilePhoto{
+ width:125px;height:125px;object-fit:cover;
  border-radius:50%;border:3px solid #bd91ff;
+ display:none;margin:15px auto;
 }
-footer{text-align:center;padding:25px;color:#8f829f;font-size:13px}
+.center{text-align:center}
+.hidden{display:none!important}
+#chatLayout{
+ max-width:850px;margin:20px auto;
+ border:1px solid #7652a5;border-radius:18px;
+ overflow:hidden;background:#171124;
+}
+.chatHeader{
+ display:flex;align-items:center;gap:13px;
+ padding:14px;background:#211832;
+}
+.chatHeader img{
+ width:48px;height:48px;border-radius:50%;object-fit:cover;
+}
+.chatHeader h3{margin:0}
+.chatHeader p{margin:4px 0;font-size:12px}
+#messages{
+ height:390px;overflow-y:auto;padding:18px;
+ background:var(--chatBg);
+}
+.message{
+ max-width:82%;padding:12px 15px;margin:12px 0;
+ line-height:1.5;overflow-wrap:anywhere;
+}
+.user{
+ margin-left:auto;background:var(--userBubble);
+ border-radius:18px 18px 4px 18px;
+}
+.saathi{
+ margin-right:auto;background:var(--saathiBubble);
+ border:1px solid #59466e;
+ border-radius:18px 18px 18px 4px;
+}
+.chatInput{
+ display:flex;gap:8px;padding:12px;
+ background:#211832;
+}
+.chatInput input{flex:1;min-width:0}
+.chatInput button{
+ padding:12px 16px;border:0;border-radius:9px;
+ background:#a875f5;color:white;
+}
+.typing{
+ color:#c6a8f4;font-size:13px;padding:5px 15px;
+}
+.settings{
+ padding:18px;background:#171124;
+ border-top:1px solid #ffffff20;
+}
+.settings h3{margin-top:0}
+.settingGrid{
+ display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+.settingGrid label{margin-top:8px}
+.small{font-size:12px;color:#a99bb9}
+footer{text-align:center;padding:25px;color:#8f829f}
+@media(max-width:550px){
+ header{padding:14px;flex-wrap:wrap;gap:12px}
+ .logo{font-size:17px}
+ main{padding:12px}
+ .card{padding:18px}
+ #messages{height:350px}
+ .settingGrid{grid-template-columns:1fr}
+ .chatInput{gap:5px}
+ .chatInput button{padding:10px}
+}
 </style>
 </head>
 
@@ -69,131 +130,346 @@ footer{text-align:center;padding:25px;color:#8f829f;font-size:13px}
 
 <header>
  <div class="logo">✦ FIND YOUR SAATHI</div>
- <div>Virtual Companion</div>
+ <nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('profile')">Profile</button>
+  <button onclick="showPage('chat')">Chat</button>
+ </nav>
 </header>
 
 <main>
 
-<section class="hero">
- <h1>Your World. <span>Your Saathi.</span></h1>
- <p>Create your own virtual AI companion.<br>
- Choose their name, personality and appearance.</p>
+<!-- HOME -->
+<section id="home">
+ <div class="center">
+  <h1>Your World. <span>Your Saathi.</span></h1>
+  <p>Create your own customizable virtual AI companion.</p>
+ </div>
+
+ <div class="card">
+  <h2>Create Your Saathi ✨</h2>
+  <p>This is a virtual AI character, not a real person.</p>
+
+  <label>Saathi Name</label>
+  <input id="name" maxlength="40" placeholder="Enter name">
+
+  <label>Personality</label>
+  <select id="personality">
+   <option>Friendly</option>
+   <option>Funny</option>
+   <option>Calm and thoughtful</option>
+   <option>Motivational</option>
+   <option>Creative</option>
+  </select>
+
+  <label>Appearance</label>
+  <select id="appearance">
+   <option>Casual style</option>
+   <option>Traditional style</option>
+   <option>Modern style</option>
+   <option>Artistic style</option>
+  </select>
+
+  <label>Profile Photo</label>
+  <input type="file" id="photo" accept="image/*">
+  <img id="preview" alt="Photo preview">
+
+  <label>Interests</label>
+  <input id="interests" placeholder="Music, movies, sports">
+
+  <button class="primary" onclick="createSaathi()">Create My Saathi</button>
+ </div>
 </section>
 
-<section class="card">
-
-<h2>Create Your Saathi ✨</h2>
-<p>Your companion is an AI-generated virtual character, not a real person.</p>
-
-<label>Saathi's Name</label>
-<input id="name" placeholder="Enter a name" maxlength="40">
-
-<label>Personality</label>
-<select id="personality">
- <option>Friendly</option>
- <option>Funny</option>
- <option>Calm and thoughtful</option>
- <option>Motivational</option>
- <option>Creative</option>
-</select>
-
-<label>Appearance</label>
-<select id="appearance">
- <option>Casual style</option>
- <option>Traditional style</option>
- <option>Modern style</option>
- <option>Artistic style</option>
-</select>
-
-<label>Saathi Profile Photo</label>
-<input type="file" id="photo" accept="image/*">
-
-<img id="preview" alt="Selected photo preview">
-
-<label>Interests</label>
-<input id="interests" placeholder="Music, movies, sports...">
-
-<button onclick="createSaathi()">Create My Saathi</button>
-
-<div id="result">
- <h2>Your Saathi is Ready! ✨</h2>
- <img id="finalPhoto" alt="Saathi profile">
- <h2 id="saathiName"></h2>
- <p id="details"></p>
- <p>Your virtual companion profile has been created!</p>
-</div>
-
+<!-- PROFILE -->
+<section id="profile" class="hidden">
+ <div class="card center">
+  <h2>Your Saathi Profile</h2>
+  <img id="profilePhoto" alt="Saathi">
+  <h2 id="profileName">Your Saathi</h2>
+  <p id="profileDetails">Create your Saathi first.</p>
+  <button class="primary" onclick="showPage('chat')">Open Chat</button>
+  <button class="secondary" onclick="showPage('home')">Edit Profile</button>
+ </div>
 </section>
+
+<!-- CHAT -->
+<section id="chat" class="hidden">
+ <div id="chatLayout">
+
+  <div class="chatHeader">
+   <img id="chatPhoto" alt="Saathi">
+   <div>
+    <h3 id="chatName">Your Saathi</h3>
+    <p>Virtual AI companion · Demo mode</p>
+   </div>
+  </div>
+
+  <div id="messages">
+   <div class="message saathi">
+    Hello! I'm your virtual Saathi. What would you like to talk about today?
+   </div>
+  </div>
+
+  <div id="typing" class="typing hidden">
+   Saathi is typing...
+  </div>
+
+  <div class="chatInput">
+   <input id="messageInput" maxlength="1000"
+    placeholder="Write a message..."
+    onkeydown="if(event.key==='Enter')sendMessage()">
+   <button onclick="sendMessage()">Send</button>
+  </div>
+
+  <div class="settings">
+   <h3>⚙ Customize Your Chat</h3>
+   <p class="small">These settings change your messages only. Saathi's bubbles remain fixed.</p>
+
+   <div class="settingGrid">
+
+    <div>
+     <label>Your Bubble Colour</label>
+     <input type="color" id="bubbleColor" value="#8952d9"
+      onchange="applySettings()">
+    </div>
+
+    <div>
+     <label>Chat Background</label>
+     <input type="color" id="backgroundColor" value="#100c1b"
+      onchange="applySettings()">
+    </div>
+
+    <div>
+     <label>Bubble Shape</label>
+     <select id="bubbleShape" onchange="applySettings()">
+      <option value="rounded">Rounded</option>
+      <option value="square">Square</option>
+      <option value="pill">Pill</option>
+     </select>
+    </div>
+
+    <div>
+     <label>Font Size</label>
+     <select id="fontSize" onchange="applySettings()">
+      <option value="13px">Small</option>
+      <option value="15px" selected>Medium</option>
+      <option value="18px">Large</option>
+      <option value="21px">Extra Large</option>
+     </select>
+    </div>
+
+    <div>
+     <label>Font Style</label>
+     <select id="fontStyle" onchange="applySettings()">
+      <option value="Arial">Arial</option>
+      <option value="Georgia">Georgia</option>
+      <option value="Verdana">Verdana</option>
+      <option value="Trebuchet MS">Trebuchet</option>
+     </select>
+    </div>
+
+    <div>
+     <label>Typing Animation</label>
+     <select id="typingAnimation" onchange="applySettings()">
+      <option value="on">On</option>
+      <option value="off">Off</option>
+     </select>
+    </div>
+
+   </div>
+
+   <button class="secondary" onclick="resetSettings()">Reset Customization</button>
+  </div>
+
+ </div>
+</section>
+
 </main>
 
 <footer>
-FIND YOUR SAATHI · A Virtual AI Companion Experience
+ FIND YOUR SAATHI · Virtual AI Companion Experience
 </footer>
 
 <script>
+let saathi = null;
 let selectedPhoto = "";
+let chatHistory = [];
 
-const photoInput = document.getElementById("photo");
+const $ = id => document.getElementById(id);
 
-photoInput.addEventListener("change", function(e){
- const file = e.target.files[0];
+function showPage(page){
+ ["home","profile","chat"].forEach(id=>{
+  $(id).classList.toggle("hidden",id!==page);
+ });
+ if(page==="chat" && !saathi){
+  showPage("home");
+  alert("Please create your Saathi first.");
+ }
+}
 
- if(!file) return;
+$("photo").addEventListener("change",function(e){
+ const file=e.target.files[0];
+ if(!file)return;
 
  if(!file.type.startsWith("image/")){
   alert("Please select an image.");
   return;
  }
-
- if(file.size > 5 * 1024 * 1024){
-  alert("Please select an image smaller than 5 MB.");
-  photoInput.value = "";
+ if(file.size>5*1024*1024){
+  alert("Please choose an image smaller than 5 MB.");
+  this.value="";
   return;
  }
 
- if(selectedPhoto){
-  URL.revokeObjectURL(selectedPhoto);
- }
-
- selectedPhoto = URL.createObjectURL(file);
-
- const preview = document.getElementById("preview");
- preview.src = selectedPhoto;
- preview.style.display = "block";
+ if(selectedPhoto)URL.revokeObjectURL(selectedPhoto);
+ selectedPhoto=URL.createObjectURL(file);
+ $("preview").src=selectedPhoto;
+ $("preview").style.display="block";
 });
 
 function createSaathi(){
-
- const name = document.getElementById("name").value.trim();
-
+ const name=$("name").value.trim();
  if(!name){
-  alert("Please enter your Saathi's name.");
+  alert("Please enter a name.");
   return;
  }
 
- const personality = document.getElementById("personality").value;
- const appearance = document.getElementById("appearance").value;
- const interests = document.getElementById("interests").value.trim();
+ saathi={
+  name:name,
+  personality:$("personality").value,
+  appearance:$("appearance").value,
+  interests:$("interests").value.trim(),
+  photo:selectedPhoto
+ };
 
- document.getElementById("saathiName").textContent = name;
-
- document.getElementById("details").textContent =
- personality + " · " + appearance +
- " · " + (interests || "No interests added");
-
- const finalPhoto = document.getElementById("finalPhoto");
+ $("profileName").textContent=saathi.name;
+ $("chatName").textContent=saathi.name;
+ $("profileDetails").textContent=
+  saathi.personality+" · "+saathi.appearance+
+  " · "+(saathi.interests||"No interests added");
 
  if(selectedPhoto){
-  finalPhoto.src = selectedPhoto;
-  finalPhoto.style.display = "block";
+  $("profilePhoto").src=selectedPhoto;
+  $("chatPhoto").src=selectedPhoto;
+  $("profilePhoto").style.display="block";
+  $("chatPhoto").style.display="block";
  }else{
-  finalPhoto.style.display = "none";
+  $("profilePhoto").style.display="none";
+  $("chatPhoto").style.display="none";
  }
 
- document.getElementById("result").style.display = "block";
+ $("messages").innerHTML="";
+ addMessage("saathi","Hello! I'm "+name+
+  ". I'm your virtual AI companion. What shall we talk about?");
+
+ showPage("profile");
 }
+
+function addMessage(type,text){
+ const div=document.createElement("div");
+ div.className="message "+type;
+ div.textContent=text;
+ $("messages").appendChild(div);
+ $("messages").scrollTop=$("messages").scrollHeight;
+}
+
+function sendMessage(){
+ const input=$("messageInput");
+ const text=input.value.trim();
+ if(!text)return;
+ if(!saathi){
+  alert("Create your Saathi first.");
+  return;
+ }
+
+ addMessage("user",text);
+ chatHistory.push({role:"user",text:text});
+ input.value="";
+
+ if($("typingAnimation").value==="on"){
+  $("typing").classList.remove("hidden");
+ }else{
+  $("typing").classList.add("hidden");
+ }
+
+ // Demo response only. Not connected to Gemini yet.
+ setTimeout(()=>{
+  $("typing").classList.add("hidden");
+  const reply="Thanks for sharing that! Tell me a little more.";
+  addMessage("saathi",reply);
+  chatHistory.push({role:"saathi",text:reply});
+ },$("typingAnimation").value==="on"?1000:300);
+}
+
+function applySettings(){
+ const color=$("bubbleColor").value;
+ const bg=$("backgroundColor").value;
+ const shape=$("bubbleShape").value;
+
+ document.documentElement.style.setProperty("--userBubble",color);
+ document.documentElement.style.setProperty("--chatBg",bg);
+
+ document.querySelectorAll(".user").forEach(el=>{
+  el.style.borderRadius=
+   shape==="square"?"5px":
+   shape==="pill"?"30px":"18px 18px 4px 18px";
+ });
+
+ document.querySelectorAll(".message").forEach(el=>{
+  el.style.fontSize=$("fontSize").value;
+  el.style.fontFamily=$("fontStyle").value;
+ });
+
+ saveSettings();
+}
+
+function saveSettings(){
+ const settings={
+  color:$("bubbleColor").value,
+  bg:$("backgroundColor").value,
+  shape:$("bubbleShape").value,
+  size:$("fontSize").value,
+  font:$("fontStyle").value,
+  typing:$("typingAnimation").value
+ };
+ try{
+  localStorage.setItem("saathiSettings",JSON.stringify(settings));
+ }catch(e){}
+}
+
+function resetSettings(){
+ $("bubbleColor").value="#8952d9";
+ $("backgroundColor").value="#100c1b";
+ $("bubbleShape").value="rounded";
+ $("fontSize").value="15px";
+ $("fontStyle").value="Arial";
+ $("typingAnimation").value="on";
+
+ document.querySelectorAll(".user").forEach(el=>{
+  el.style.borderRadius="18px 18px 4px 18px";
+ });
+ applySettings();
+}
+
+function loadSettings(){
+ try{
+  const s=JSON.parse(localStorage.getItem("saathiSettings"));
+  if(!s)return;
+  $("bubbleColor").value=s.color;
+  $("backgroundColor").value=s.bg;
+  $("bubbleShape").value=s.shape;
+  $("fontSize").value=s.size;
+  $("fontStyle").value=s.font;
+  $("typingAnimation").value=s.typing;
+  applySettings();
+ }catch(e){}
+}
+
+loadSettings();
 </script>
 
 </body>
 </html>
+
 
