@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Find Your Saathi</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -14,27 +15,32 @@ body{
  background:radial-gradient(circle at top,#34205d,#100d1c 55%,#080710);
 }
 header{
- padding:22px 7%;display:flex;
- justify-content:space-between;align-items:center;
+ padding:22px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
  border-bottom:1px solid #ffffff20;
 }
 .logo{font-size:22px;font-weight:bold;color:#d9baff}
-main{max-width:900px;margin:65px auto;padding:20px}
+main{max-width:900px;margin:55px auto;padding:20px}
 .hero{text-align:center}
 h1{font-size:clamp(34px,7vw,58px);margin-bottom:12px}
 h1 span{color:#c69aff}
 p{color:#c9bfd8;line-height:1.6}
 .card{
  max-width:520px;margin:35px auto;padding:28px;
- background:#ffffff0c;border:1px solid #a77aff55;
- border-radius:22px;box-shadow:0 0 35px #8b4dff18;
+ background:#ffffff0c;
+ border:1px solid #a77aff55;
+ border-radius:22px;
+ box-shadow:0 0 35px #8b4dff18;
 }
 label{display:block;margin:17px 0 8px;color:#e4d8ff}
-input,select,textarea{
+input,select{
  width:100%;padding:14px;border-radius:10px;
  border:1px solid #75569b;background:#171224;
  color:white;font-size:16px;
 }
+input[type=file]{font-size:13px}
 button{
  width:100%;padding:15px;margin-top:20px;
  border:0;border-radius:12px;
@@ -42,77 +48,152 @@ button{
  color:white;font-weight:bold;font-size:16px;
  cursor:pointer;
 }
-#result{display:none;text-align:center;margin-top:25px}
+#preview{
+ display:none;width:140px;height:140px;
+ object-fit:cover;border-radius:50%;
+ margin:18px auto;border:3px solid #bd91ff;
+}
+#result{
+ display:none;text-align:center;margin-top:28px;
+ padding-top:20px;border-top:1px solid #ffffff25;
+}
+#result img{
+ width:150px;height:150px;object-fit:cover;
+ border-radius:50%;border:3px solid #bd91ff;
+}
 footer{text-align:center;padding:25px;color:#8f829f;font-size:13px}
 </style>
 </head>
+
 <body>
+
 <header>
  <div class="logo">✦ FIND YOUR SAATHI</div>
  <div>Virtual Companion</div>
 </header>
 
 <main>
- <section class="hero">
-  <h1>Your World. <span>Your Saathi.</span></h1>
-  <p>Create your own virtual AI companion.<br>
-  Choose their name, personality and style.</p>
- </section>
 
- <section class="card">
-  <h2>Create Your Saathi ✨</h2>
-  <p>Your companion is AI, not a real person.</p>
+<section class="hero">
+ <h1>Your World. <span>Your Saathi.</span></h1>
+ <p>Create your own virtual AI companion.<br>
+ Choose their name, personality and appearance.</p>
+</section>
 
-  <label>Saathi's Name</label>
-  <input id="name" placeholder="Enter a name">
+<section class="card">
 
-  <label>Personality</label>
-  <select id="personality">
-   <option>Friendly</option>
-   <option>Funny</option>
-   <option>Calm and thoughtful</option>
-   <option>Motivational</option>
-   <option>Creative</option>
-  </select>
+<h2>Create Your Saathi ✨</h2>
+<p>Your companion is an AI-generated virtual character, not a real person.</p>
 
-  <label>Appearance</label>
-  <select id="appearance">
-   <option>Casual style</option>
-   <option>Traditional style</option>
-   <option>Modern style</option>
-   <option>Artistic style</option>
-  </select>
+<label>Saathi's Name</label>
+<input id="name" placeholder="Enter a name" maxlength="40">
 
-  <label>Interests</label>
-  <input id="interests" placeholder="Music, movies, sports...">
+<label>Personality</label>
+<select id="personality">
+ <option>Friendly</option>
+ <option>Funny</option>
+ <option>Calm and thoughtful</option>
+ <option>Motivational</option>
+ <option>Creative</option>
+</select>
 
-  <button onclick="createSaathi()">Create My Saathi</button>
+<label>Appearance</label>
+<select id="appearance">
+ <option>Casual style</option>
+ <option>Traditional style</option>
+ <option>Modern style</option>
+ <option>Artistic style</option>
+</select>
 
-  <div id="result">
-   <h2 id="saathiName"></h2>
-   <p id="details"></p>
-   <p>✨ Your virtual companion profile is ready!</p>
-  </div>
- </section>
+<label>Saathi Profile Photo</label>
+<input type="file" id="photo" accept="image/*">
+
+<img id="preview" alt="Selected photo preview">
+
+<label>Interests</label>
+<input id="interests" placeholder="Music, movies, sports...">
+
+<button onclick="createSaathi()">Create My Saathi</button>
+
+<div id="result">
+ <h2>Your Saathi is Ready! ✨</h2>
+ <img id="finalPhoto" alt="Saathi profile">
+ <h2 id="saathiName"></h2>
+ <p id="details"></p>
+ <p>Your virtual companion profile has been created!</p>
+</div>
+
+</section>
 </main>
 
-<footer>FIND YOUR SAATHI · A virtual AI companion experience</footer>
+<footer>
+FIND YOUR SAATHI · A Virtual AI Companion Experience
+</footer>
 
 <script>
+let selectedPhoto = "";
+
+const photoInput = document.getElementById("photo");
+
+photoInput.addEventListener("change", function(e){
+ const file = e.target.files[0];
+
+ if(!file) return;
+
+ if(!file.type.startsWith("image/")){
+  alert("Please select an image.");
+  return;
+ }
+
+ if(file.size > 5 * 1024 * 1024){
+  alert("Please select an image smaller than 5 MB.");
+  photoInput.value = "";
+  return;
+ }
+
+ if(selectedPhoto){
+  URL.revokeObjectURL(selectedPhoto);
+ }
+
+ selectedPhoto = URL.createObjectURL(file);
+
+ const preview = document.getElementById("preview");
+ preview.src = selectedPhoto;
+ preview.style.display = "block";
+});
+
 function createSaathi(){
- const name=document.getElementById("name").value.trim();
- if(!name){alert("Please enter your Saathi's name.");return;}
 
- const personality=document.getElementById("personality").value;
- const appearance=document.getElementById("appearance").value;
- const interests=document.getElementById("interests").value;
+ const name = document.getElementById("name").value.trim();
 
- document.getElementById("saathiName").textContent=name;
- document.getElementById("details").textContent=
- personality+" · "+appearance+" · "+(interests||"No interests added");
+ if(!name){
+  alert("Please enter your Saathi's name.");
+  return;
+ }
 
- document.getElementById("result").style.display="block";
+ const personality = document.getElementById("personality").value;
+ const appearance = document.getElementById("appearance").value;
+ const interests = document.getElementById("interests").value.trim();
+
+ document.getElementById("saathiName").textContent = name;
+
+ document.getElementById("details").textContent =
+ personality + " · " + appearance +
+ " · " + (interests || "No interests added");
+
+ const finalPhoto = document.getElementById("finalPhoto");
+
+ if(selectedPhoto){
+  finalPhoto.src = selectedPhoto;
+  finalPhoto.style.display = "block";
+ }else{
+  finalPhoto.style.display = "none";
+ }
+
+ document.getElementById("result").style.display = "block";
 }
 </script>
+
 </body>
 </html>
+
