@@ -7,337 +7,194 @@
 <title>Find Your Saathi</title>
 
 <style>
-:root{
- --bg:#0b0814;
- --panel:#171124;
- --purple:#a875f5;
- --text:#fff;
- --userBubble:#8952d9;
- --saathiBubble:#29213a;
- --chatBg:#100c1b;
- --userRadius:18px 18px 4px 18px;
- --chatFontSize:15px;
- --chatFontFamily:Arial,sans-serif;
-}
 *{box-sizing:border-box}
 body{
- margin:0;background:var(--bg);color:var(--text);
+ margin:0;background:#090611;color:white;
  font-family:Arial,sans-serif;
 }
-button,input,select{font:inherit}
-button{cursor:pointer}
+button,input,textarea,select{font:inherit}
+button{
+ border:0;border-radius:12px;padding:13px 18px;
+ background:#a855f7;color:white;font-weight:bold;
+ cursor:pointer;
+}
+button:disabled{opacity:.5}
+input,textarea,select{
+ width:100%;padding:13px;margin:7px 0 14px;
+ border:1px solid #49305f;border-radius:10px;
+ background:#171022;color:white;outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:#c084fc}
+.app{max-width:900px;margin:auto;padding:18px}
 header{
- padding:16px 5%;display:flex;justify-content:space-between;
- align-items:center;gap:12px;flex-wrap:wrap;
- border-bottom:1px solid #ffffff20;background:#100c1b;
+ display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid #38234a;padding:12px 0;
 }
-.logo{font-weight:bold;color:#d6baff;font-size:19px}
-nav{display:flex;gap:7px;flex-wrap:wrap}
-nav button,.secondary{
- background:#292039;color:white;border:1px solid #62468b;
- padding:10px 12px;border-radius:9px;
+.logo{font-size:21px;font-weight:bold;color:#d8a5ff}
+.panel{
+ background:#130d20;border:1px solid #38234a;
+ border-radius:18px;padding:20px;margin-top:20px;
+ box-shadow:0 0 25px #a855f71a;
 }
-main{max-width:900px;margin:auto;padding:22px}
-h1 span{color:#c69aff}
-p{color:#c9bfd8;line-height:1.5}
-.card{
- max-width:550px;margin:25px auto;padding:24px;
- background:var(--panel);border:1px solid #7652a5;
- border-radius:20px;
-}
-label{display:block;margin:16px 0 8px;color:#dfccff}
-input,select{
- width:100%;padding:13px;border-radius:9px;
- border:1px solid #75569b;background:#100c1b;color:white;
-}
-.primary{
- width:100%;padding:14px;margin-top:16px;border:0;
- border-radius:10px;background:linear-gradient(90deg,#8952d9,#c18cff);
- color:white;font-weight:bold;
-}
-#preview,#profilePhoto{
- width:120px;height:120px;object-fit:cover;
- border-radius:50%;border:3px solid #bd91ff;
- display:none;margin:15px auto;
-}
-.center{text-align:center}
+h1,h2{color:#e5c5ff}
+.small{font-size:13px;color:#bba9ca;line-height:1.6}
 .hidden{display:none!important}
-.small{font-size:12px;color:#a99bb9}
-#accountBar{
- max-width:850px;margin:12px auto;
- display:flex;justify-content:space-between;
- align-items:center;gap:10px;flex-wrap:wrap;
+.primary{width:100%;margin-top:8px}
+.secondary{background:#30213f}
+.danger{background:#8b2635}
+#chatBox{
+ height:55vh;min-height:300px;overflow-y:auto;
+ display:flex;flex-direction:column;gap:12px;
+ padding:12px;background:#100b19;border-radius:14px;
 }
-#accountEmail{font-size:13px;color:#c9bfd8;overflow-wrap:anywhere}
-#chatLayout{
- max-width:850px;margin:15px auto;
- border:1px solid #7652a5;border-radius:18px;
- overflow:hidden;background:#171124;
+.msg{
+ max-width:85%;padding:12px 15px;
+ border-radius:17px;overflow-wrap:anywhere;
+ line-height:1.5;
 }
-.chatHeader{
- display:flex;align-items:center;gap:12px;
- padding:14px;background:#211832;
+.user{align-self:flex-end;background:var(--bubble,#8b35ce);color:white}
+.saathi{align-self:flex-start;background:#30213f;color:white}
+.chatrow{display:flex;gap:8px;margin-top:12px}
+.chatrow input{margin:0;flex:1;min-width:0}
+.chatrow button{padding:12px}
+#settings{
+ position:absolute;right:18px;top:65px;z-index:5;
+ width:min(330px,calc(100vw - 36px));
+ background:#1b1128;border:1px solid #7542a0;
+ border-radius:15px;padding:17px;
+ box-shadow:0 10px 35px #0009;
 }
-.chatHeader img{
- width:48px;height:48px;border-radius:50%;object-fit:cover;
- display:none;
+.avatar{
+ width:65px;height:65px;border-radius:50%;
+ background:#49236b;display:grid;place-items:center;
+ font-size:30px;margin-bottom:12px;
 }
-.chatIdentity{flex:1;min-width:0}
-.chatHeader h3{margin:0}
-.chatHeader p{margin:4px 0;font-size:12px}
-.settingsButton{
- width:43px;height:43px;flex-shrink:0;
- border:1px solid #7652a5;border-radius:12px;
- background:#38264f;color:white;font-size:21px;
-}
-#messages{
- height:390px;overflow-y:auto;padding:18px;
- background:var(--chatBg);
-}
-.message{
- max-width:82%;padding:12px 15px;margin:12px 0;
- line-height:1.5;overflow-wrap:anywhere;
-}
-.user{
- margin-left:auto;background:var(--userBubble);
- border-radius:var(--userRadius);
- font-size:var(--chatFontSize);
- font-family:var(--chatFontFamily);
-}
-.saathi{
- margin-right:auto;background:var(--saathiBubble);
- border:1px solid #59466e;
- border-radius:18px 18px 18px 4px;
-}
-.messageTime{
- display:block;text-align:right;
- font-size:10px;color:#d9c7ed;
- margin-top:5px;opacity:.8;
-}
-.chatInput{
- display:flex;gap:8px;padding:12px;background:#211832;
-}
-.chatInput input{flex:1;min-width:0}
-.chatInput button{
- padding:12px 16px;border:0;border-radius:9px;
- background:#a875f5;color:white;
-}
-.typing{
- padding:10px 15px;color:#c6a8f4;
- font-size:13px;background:var(--chatBg);
-}
-.dots{display:inline-flex;gap:4px;margin-left:5px}
-.dots span{
- width:6px;height:6px;border-radius:50%;
- background:#c6a8f4;animation:bounce 1s infinite;
-}
-.dots span:nth-child(2){animation-delay:.15s}
-.dots span:nth-child(3){animation-delay:.3s}
-@keyframes bounce{
- 0%,60%,100%{transform:translateY(0);opacity:.5}
- 30%{transform:translateY(-5px);opacity:1}
-}
-.settings{
- padding:18px;background:#171124;
- border-bottom:1px solid #ffffff20;
-}
-.settingGrid{
- display:grid;grid-template-columns:1fr 1fr;gap:12px;
-}
-.settings h3{margin-top:0}
-.settings label{margin-top:8px}
-#status{
- text-align:center;color:#c6a8f4;font-size:13px;
- min-height:20px;margin:8px;
-}
-footer{text-align:center;padding:25px;color:#8f829f}
-@media(max-width:550px){
- header{padding:13px}
- .logo{font-size:16px}
- main{padding:12px}
- .card{padding:18px}
- #messages{height:350px}
- .settingGrid{grid-template-columns:1fr}
- .chatInput{gap:5px}
- .chatInput button{padding:10px}
-}
+footer{text-align:center;color:#8e7c9f;font-size:12px;padding:20px}
 </style>
 </head>
 
 <body>
+<div class="app">
 
 <header>
  <div class="logo">✦ FIND YOUR SAATHI</div>
- <nav>
-  <button onclick="showPage('home')">Home</button>
-  <button onclick="showPage('profile')">Profile</button>
-  <button onclick="showPage('chat')">Chat</button>
- </nav>
+ <div>
+  <button id="settingsBtn" class="secondary hidden" onclick="toggleSettings()">⚙️</button>
+  <button id="logoutBtn" class="secondary hidden" onclick="logout()">Logout</button>
+ </div>
 </header>
 
-<main>
+<div id="settings" class="hidden">
+ <h3>Chat Customization</h3>
 
-<div id="accountBar">
- <span id="accountEmail">Not signed in</span>
- <button class="secondary" id="loginBtn" onclick="login()">Google Login</button>
- <button class="secondary hidden" id="logoutBtn" onclick="logout()">Logout</button>
+ <label>My message colour</label>
+ <input type="color" id="bubbleColor" value="#8b35ce">
+
+ <label>Chat background</label>
+ <input type="color" id="chatColor" value="#100b19">
+
+ <label>Message shape</label>
+ <select id="bubbleShape">
+  <option value="17px">Rounded</option>
+  <option value="6px">Square</option>
+  <option value="25px">Extra rounded</option>
+ </select>
+
+ <label>Font size</label>
+ <select id="fontSize">
+  <option value="14px">Small</option>
+  <option value="16px" selected>Medium</option>
+  <option value="19px">Large</option>
+ </select>
+
+ <label>Font style</label>
+ <select id="fontStyle">
+  <option value="Arial">Arial</option>
+  <option value="Georgia">Georgia</option>
+  <option value="Verdana">Verdana</option>
+ </select>
+
+ <label>
+  <input type="checkbox" id="typingAnimation" checked
+   style="width:auto;margin-right:7px">
+  Typing animation
+ </label>
+
+ <button class="primary" onclick="saveSettings()">Save Settings</button>
+ <button class="secondary primary" onclick="resetSettings()">Reset</button>
 </div>
 
-<div id="status">Please sign in to continue.</div>
-
-<section id="home">
- <div class="center">
-  <h1>Your World. <span>Your Saathi.</span></h1>
-  <p>Create your own customizable virtual AI companion.</p>
- </div>
-
- <div class="card">
-  <h2>Create Your Saathi ✨</h2>
-  <p>This is a virtual AI character, not a real person.</p>
-
-  <label>Saathi Name</label>
-  <input id="name" maxlength="40" placeholder="Enter name">
-
-  <label>Personality</label>
-  <select id="personality">
-   <option>Friendly</option>
-   <option>Funny</option>
-   <option>Calm and thoughtful</option>
-   <option>Motivational</option>
-   <option>Creative</option>
-  </select>
-
-  <label>Appearance</label>
-  <select id="appearance">
-   <option>Casual style</option>
-   <option>Traditional style</option>
-   <option>Modern style</option>
-   <option>Artistic style</option>
-  </select>
-
-  <label>Profile Photo</label>
-  <input type="file" id="photo" accept="image/*">
-  <img id="preview" alt="Photo preview">
-
-  <label>Interests</label>
-  <input id="interests" maxlength="300"
-   placeholder="Music, movies, sports">
-
-  <button class="primary" onclick="createSaathi()">
-   Save My Saathi
-  </button>
- </div>
+<!-- LOGIN -->
+<section id="loginScreen" class="panel">
+ <h1>Welcome to Find Your Saathi ✨</h1>
+ <p class="small">
+ Create your own virtual AI companion and enjoy a friendly demo chat.
+ Your Saathi is AI, not a real person.
+ </p>
+ <button class="primary" onclick="login()">Continue with Google</button>
+ <p id="loginStatus" class="small"></p>
 </section>
 
-<section id="profile" class="hidden">
- <div class="card center">
-  <h2>Your Saathi Profile</h2>
-  <img id="profilePhoto" alt="Saathi">
-  <h2 id="profileName">Your Saathi</h2>
-  <p id="profileDetails">Create your Saathi first.</p>
-  <button class="primary" onclick="showPage('chat')">Open Chat</button>
-  <button class="secondary" onclick="showPage('home')">Edit Profile</button>
- </div>
+<!-- CREATE PROFILE -->
+<section id="createScreen" class="panel hidden">
+ <h1>Create Your Saathi ✨</h1>
+
+ <label>Saathi name</label>
+ <input id="saathiName" maxlength="30" placeholder="Enter a name">
+
+ <label>Personality</label>
+ <select id="personality">
+  <option>Friendly</option>
+  <option>Funny</option>
+  <option>Helpful</option>
+  <option>Calm</option>
+  <option>Motivational</option>
+ </select>
+
+ <label>Appearance description (optional)</label>
+ <input id="appearance" maxlength="120" placeholder="Describe an avatar">
+
+ <label>Interests</label>
+ <input id="interests" maxlength="150" placeholder="Music, books, games...">
+
+ <button class="primary" onclick="createSaathi()">Save My Saathi</button>
+ <p id="createStatus" class="small"></p>
 </section>
 
-<section id="chat" class="hidden">
- <div id="chatLayout">
-
-  <div class="chatHeader">
-   <img id="chatPhoto" alt="Saathi">
-   <div class="chatIdentity">
-    <h3 id="chatName">Your Saathi</h3>
-    <p>Virtual AI companion · Demo replies</p>
-   </div>
-   <button class="settingsButton" id="settingsButton"
-    onclick="toggleSettings()" aria-label="Customize chat"
-    aria-expanded="false">⚙️</button>
-  </div>
-
-  <div id="settingsPanel" class="settings hidden">
-   <h3>Customize Your Chat ✨</h3>
-   <p class="small">These settings change your messages only.</p>
-
-   <div class="settingGrid">
-    <div>
-     <label>Your Bubble Colour</label>
-     <input type="color" id="bubbleColor" value="#8952d9"
-      onchange="applySettings()">
-    </div>
-    <div>
-     <label>Chat Background</label>
-     <input type="color" id="backgroundColor" value="#100c1b"
-      onchange="applySettings()">
-    </div>
-    <div>
-     <label>Bubble Shape</label>
-     <select id="bubbleShape" onchange="applySettings()">
-      <option value="rounded">Rounded</option>
-      <option value="square">Square</option>
-      <option value="pill">Pill</option>
-     </select>
-    </div>
-    <div>
-     <label>Font Size</label>
-     <select id="fontSize" onchange="applySettings()">
-      <option value="13px">Small</option>
-      <option value="15px" selected>Medium</option>
-      <option value="18px">Large</option>
-      <option value="21px">Extra Large</option>
-     </select>
-    </div>
-    <div>
-     <label>Font Style</label>
-     <select id="fontStyle" onchange="applySettings()">
-      <option value="Arial">Arial</option>
-      <option value="Georgia">Georgia</option>
-      <option value="Verdana">Verdana</option>
-      <option value="Trebuchet MS">Trebuchet</option>
-     </select>
-    </div>
-    <div>
-     <label>Typing Animation</label>
-     <select id="typingAnimation" onchange="applySettings()">
-      <option value="on">On</option>
-      <option value="off">Off</option>
-     </select>
-    </div>
-   </div>
-
-   <button class="secondary" onclick="resetSettings()">
-    Reset Customization
-   </button>
-  </div>
-
-  <div id="messages"></div>
-
-  <div id="typing" class="typing hidden">
-   Saathi is typing
-   <span class="dots"><span></span><span></span><span></span></span>
-  </div>
-
-  <div class="chatInput">
-   <input id="messageInput" maxlength="1000"
-    placeholder="Write a message..."
-    onkeydown="if(event.key==='Enter')sendMessage()">
-   <button onclick="sendMessage()">Send</button>
-  </div>
-
-  <div style="padding:12px;background:#211832;text-align:right">
-   <button class="secondary" onclick="clearChat()">Clear Chat</button>
-  </div>
-
- </div>
+<!-- PROFILE -->
+<section id="profileScreen" class="panel hidden">
+ <div class="avatar">✦</div>
+ <h1 id="profileName">Your Saathi</h1>
+ <p id="profileDetails" class="small"></p>
+ <button class="primary" onclick="showChat()">Start Chat</button>
+ <button class="secondary primary" onclick="editProfile()">Edit Saathi</button>
 </section>
 
-</main>
+<!-- CHAT -->
+<section id="chatScreen" class="panel hidden">
+ <h2 id="chatTitle">Your Saathi</h2>
+ <p class="small">Virtual AI companion · Demo chat</p>
+
+ <div id="chatBox"></div>
+
+ <div class="chatrow">
+  <input id="messageInput" maxlength="1000"
+   placeholder="Write a friendly message..."
+   onkeydown="if(event.key==='Enter')sendMessage()">
+  <button onclick="sendMessage()">Send</button>
+ </div>
+
+ <button class="secondary primary" onclick="clearChat()">Clear Chat</button>
+ <p class="small" id="chatStatus"></p>
+</section>
 
 <footer>
- FIND YOUR SAATHI · Virtual AI Companion Experience
+ Find Your Saathi · Virtual AI companion demo
 </footer>
+</div>
 
 <script type="module">
-import { initializeApp }
+import {initializeApp}
  from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 
 import {
@@ -347,12 +204,12 @@ import {
 
 import {
  getFirestore,doc,setDoc,getDoc,collection,addDoc,
- getDocs,deleteDoc,query,orderBy,serverTimestamp,Timestamp
+ getDocs,deleteDoc,query,orderBy,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-// Firebase Web Configuration
+// FIREBASE CONFIG
 const firebaseConfig = {
- apiKey: "AIzaSyDdWOVvelnBRO3l9m9L5StyROIEJqOB7irI",
+ apiKey: "AIzaSyDdWOVvelnBROl3m9L5StyROIEJqOB7irI",
  authDomain: "find-your-saathi-a433b.firebaseapp.com",
  projectId: "find-your-saathi-a433b",
  storageBucket: "find-your-saathi-a433b.firebasestorage.app",
@@ -361,434 +218,316 @@ const firebaseConfig = {
  measurementId: "G-7306XRH97E"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-const provider=new GoogleAuthProvider();
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
 
-let currentUser=null;
-let saathi=null;
-let selectedPhoto="";
-let sending=false;
+let currentUser = null;
+let saathi = null;
+let busy = false;
 
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-function status(message){
- $("status").textContent=message;
+function status(id,message){
+ $(id).textContent = message;
 }
 
-function showPage(page){
- if(page==="profile" && !saathi){
-  alert("Create your Saathi first.");
-  page="home";
- }
- if(page==="chat" && !currentUser){
-  alert("Please login first.");
-  page="home";
- }
- if(page==="chat" && !saathi){
-  alert("Create your Saathi first.");
-  page="home";
- }
-
- ["home","profile","chat"].forEach(id=>{
-  $(id).classList.toggle("hidden",id!==page);
- });
+function show(id){
+ ["loginScreen","createScreen","profileScreen","chatScreen"]
+ .forEach(x=>$(x).classList.add("hidden"));
+ $(id).classList.remove("hidden");
 }
 
-window.showPage=showPage;
+function userRef(){
+ return doc(db,"users",currentUser.uid);
+}
 
-window.login=async function(){
+function messagesRef(){
+ return collection(db,"users",currentUser.uid,"messages");
+}
+
+function setLoggedInUI(){
+ $("settingsBtn").classList.remove("hidden");
+ $("logoutBtn").classList.remove("hidden");
+}
+
+window.login = async function(){
+ status("loginStatus","Opening Google Login...");
  try{
-  status("Opening Google Login...");
   await signInWithRedirect(auth,provider);
- }catch(error){
-  console.error(error);
-  status("Login error: "+error.message);
+ }catch(e){
+  status("loginStatus",e.code+" : "+e.message);
+ }
+};
+
+getRedirectResult(auth).catch(e=>{
+ status("loginStatus",e.code+" : "+e.message);
+});
+
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;
+
+ if(!user){
+  show("loginScreen");
+  $("settingsBtn").classList.add("hidden");
+  $("logoutBtn").classList.add("hidden");
+  return;
+ }
+
+ setLoggedInUI();
+ status("loginStatus","Loading your profile...");
+
+ try{
+  const snap=await getDoc(userRef());
+
+  if(snap.exists() && snap.data().saathi){
+   saathi=snap.data().saathi;
+   displayProfile();
+   show("profileScreen");
+  }else{
+   show("createScreen");
+  }
+ }catch(e){
+  show("createScreen");
+  status("createStatus","Profile error: "+e.message);
+ }
+});
+
+window.createSaathi = async function(){
+ if(!currentUser || busy)return;
+
+ const name=$("saathiName").value.trim();
+ if(!name){
+  status("createStatus","Please enter a Saathi name.");
+  return;
+ }
+
+ busy=true;
+ status("createStatus","Saving your Saathi...");
+
+ saathi={
+  name,
+  personality:$("personality").value,
+  appearance:$("appearance").value.trim(),
+  interests:$("interests").value.trim()
+ };
+
+ try{
+  await setDoc(userRef(),{
+   saathi,
+   updatedAt:serverTimestamp()
+  },{merge:true});
+
+  displayProfile();
+  show("profileScreen");
+ }catch(e){
+  status("createStatus","Save error: "+e.message);
+ }finally{
+  busy=false;
+ }
+};
+
+function displayProfile(){
+ $("profileName").textContent=saathi.name;
+ $("chatTitle").textContent=saathi.name;
+ $("profileDetails").textContent=
+  "Personality: "+saathi.personality+
+  " · Interests: "+(saathi.interests||"Not added");
+}
+
+window.editProfile=function(){
+ if(!saathi)return;
+ $("saathiName").value=saathi.name||"";
+ $("personality").value=saathi.personality||"Friendly";
+ $("appearance").value=saathi.appearance||"";
+ $("interests").value=saathi.interests||"";
+ show("createScreen");
+};
+
+window.showChat=async function(){
+ show("chatScreen");
+ await loadChat();
+};
+
+async function loadChat(){
+ if(!currentUser)return;
+
+ const box=$("chatBox");
+ box.innerHTML="";
+ status("chatStatus","Loading messages...");
+
+ try{
+  const q=query(messagesRef(),orderBy("createdAt","asc"));
+  const result=await getDocs(q);
+
+  result.forEach(d=>{
+   const m=d.data();
+   addMessageToScreen(m.role,m.text);
+  });
+
+  status("chatStatus","");
+  box.scrollTop=box.scrollHeight;
+ }catch(e){
+  status("chatStatus","Chat loading error: "+e.message);
+ }
+}
+
+function addMessageToScreen(role,text){
+ const box=$("chatBox");
+ const div=document.createElement("div");
+ div.className="msg "+(role==="user"?"user":"saathi");
+ div.textContent=text;
+ box.appendChild(div);
+ box.scrollTop=box.scrollHeight;
+}
+
+window.sendMessage=async function(){
+ if(!currentUser || busy)return;
+
+ const input=$("messageInput");
+ const message=input.value.trim();
+
+ if(!message)return;
+
+ busy=true;
+ input.value="";
+ addMessageToScreen("user",message);
+
+ try{
+  await addDoc(messagesRef(),{
+   role:"user",
+   text:message,
+   createdAt:serverTimestamp()
+  });
+
+  if($("typingAnimation").checked){
+   status("chatStatus",(saathi?.name||"Saathi")+" is typing...");
+  }
+
+  await new Promise(resolve=>setTimeout(resolve,700));
+
+  const reply=demoReply(message);
+  addMessageToScreen("saathi",reply);
+
+  await addDoc(messagesRef(),{
+   role:"saathi",
+   text:reply,
+   createdAt:serverTimestamp()
+  });
+
+  status("chatStatus","");
+ }catch(e){
+  status("chatStatus","Message error: "+e.message);
+ }finally{
+  busy=false;
+ }
+};
+
+function demoReply(message){
+ const text=message.toLowerCase();
+
+ if(text.includes("hello")||text.includes("hi"))
+  return "Hello! 😊 How is your day going?";
+
+ if(text.includes("sad")||text.includes("upset"))
+  return "I'm sorry you're having a difficult day. Would you like to talk about what's bothering you?";
+
+ if(text.includes("study")||text.includes("school"))
+  return "Let's make studying easier! Which subject are you working on?";
+
+ if(text.includes("name"))
+  return "My name is "+(saathi?.name||"your Saathi")+"! ✨";
+
+ return "Thanks for sharing that! Tell me a little more. 😊";
+}
+
+window.clearChat=async function(){
+ if(!currentUser)return;
+ if(!confirm("Do you want to clear your chat history?"))return;
+
+ status("chatStatus","Clearing chat...");
+
+ try{
+  const result=await getDocs(messagesRef());
+  for(const d of result.docs){
+   await deleteDoc(d.ref);
+  }
+  $("chatBox").innerHTML="";
+  status("chatStatus","Chat cleared.");
+ }catch(e){
+  status("chatStatus","Clear error: "+e.message);
  }
 };
 
 window.logout=async function(){
  try{
   await signOut(auth);
-  location.reload();
- }catch(error){
-  status("Logout error: "+error.message);
- }
-};
-
-async function loadProfile(){
- if(!currentUser)return;
-
- try{
-  const ref=doc(db,"users",currentUser.uid);
-  const snap=await getDoc(ref);
-
-  if(!snap.exists()){
-   saathi=null;
-   status("Login successful. Create your Saathi!");
-   return;
-  }
-
-  saathi=snap.data().saathi || null;
-
-  if(saathi){
-   displayProfile();
-   status("Your Saathi profile loaded.");
-  }else{
-   status("Create your Saathi!");
-  }
- }catch(error){
-  console.error(error);
-  status("Profile loading failed: "+error.message);
- }
-}
-
-function displayProfile(){
- if(!saathi)return;
-
- $("name").value=saathi.name || "";
- $("personality").value=saathi.personality || "Friendly";
- $("appearance").value=saathi.appearance || "Casual style";
- $("interests").value=saathi.interests || "";
-
- $("profileName").textContent=saathi.name;
- $("chatName").textContent=saathi.name;
-
- $("profileDetails").textContent=
-  (saathi.personality||"Friendly")+" · "+
-  (saathi.appearance||"Casual style")+" · "+
-  (saathi.interests||"No interests added");
-
- if(selectedPhoto){
-  $("preview").src=selectedPhoto;
-  $("profilePhoto").src=selectedPhoto;
-  $("chatPhoto").src=selectedPhoto;
-  $("preview").style.display="block";
-  $("profilePhoto").style.display="block";
-  $("chatPhoto").style.display="block";
- }else{
-  $("profilePhoto").style.display="none";
-  $("chatPhoto").style.display="none";
- }
-}
-
-window.createSaathi=async function(){
- if(!currentUser){
-  alert("Please login with Google first.");
-  return;
- }
-
- const name=$("name").value.trim();
- if(!name){
-  alert("Please enter a name.");
-  return;
- }
-
- saathi={
-  name,
-  personality:$("personality").value,
-  appearance:$("appearance").value,
-  interests:$("interests").value.trim()
- };
-
- try{
-  status("Saving your profile...");
-
-  await setDoc(doc(db,"users",currentUser.uid),{
-   saathi,
-   updatedAt:serverTimestamp()
-  },{merge:true});
-
-  displayProfile();
-  status("Profile saved successfully!");
-  showPage("profile");
- }catch(error){
-  console.error(error);
-  status("Save failed: "+error.message);
-  alert("Could not save profile. Please try again.");
- }
-};
-
-$("photo").addEventListener("change",function(e){
- const file=e.target.files[0];
- if(!file)return;
-
- if(!file.type.startsWith("image/")){
-  alert("Please select an image.");
-  return;
- }
- if(file.size>5*1024*1024){
-  alert("Choose an image smaller than 5 MB.");
-  this.value="";
-  return;
- }
-
- if(selectedPhoto)URL.revokeObjectURL(selectedPhoto);
- selectedPhoto=URL.createObjectURL(file);
- $("preview").src=selectedPhoto;
- $("preview").style.display="block";
- $("profilePhoto").src=selectedPhoto;
- $("chatPhoto").src=selectedPhoto;
- $("profilePhoto").style.display="block";
- $("chatPhoto").style.display="block";
-});
-
-function formatTime(value){
- let date;
-
- if(value && typeof value.toDate==="function"){
-  date=value.toDate();
- }else{
-  date=new Date();
- }
-
- return date.toLocaleTimeString([],{
-  hour:"2-digit",minute:"2-digit"
- });
-}
-
-function addMessage(type,text,time){
- const div=document.createElement("div");
- div.className="message "+type;
-
- const content=document.createElement("div");
- content.textContent=text;
-
- const stamp=document.createElement("span");
- stamp.className="messageTime";
- stamp.textContent=time || formatTime();
-
- div.append(content,stamp);
- $("messages").appendChild(div);
- $("messages").scrollTop=$("messages").scrollHeight;
-}
-
-async function saveMessage(role,text){
- const ref=collection(db,"users",currentUser.uid,"messages");
-
- const result=await addDoc(ref,{
-  role,
-  text,
-  createdAt:serverTimestamp()
- });
-
- return result;
-}
-
-async function loadChat(){
- if(!currentUser)return;
-
- $("messages").innerHTML="";
-
- try{
-  const ref=collection(db,"users",currentUser.uid,"messages");
-  const q=query(ref,orderBy("createdAt","asc"));
-  const snap=await getDocs(q);
-
-  if(snap.empty){
-   addMessage("saathi",
-    "Hello! I'm "+(saathi?.name || "your Saathi")+
-    ". I'm your virtual AI companion. What shall we talk about?");
-   return;
-  }
-
-  snap.forEach(item=>{
-   const data=item.data();
-   addMessage(data.role,data.text,formatTime(data.createdAt));
-  });
- }catch(error){
-  console.error(error);
-  status("Chat loading failed: "+error.message);
- }
-}
-
-window.sendMessage=async function(){
- if(sending)return;
-
- const input=$("messageInput");
- const text=input.value.trim();
-
- if(!text)return;
- if(!currentUser || !saathi){
-  alert("Login and create your Saathi first.");
-  return;
- }
-
- sending=true;
- input.value="";
- input.disabled=true;
-
- addMessage("user",text);
-
- try{
-  await saveMessage("user",text);
- }catch(error){
-  console.error(error);
-  status("Message could not be saved: "+error.message);
- }
-
- const animated=$("typingAnimation").value==="on";
-
- if(animated)$("typing").classList.remove("hidden");
-
- setTimeout(async()=>{
-  $("typing").classList.add("hidden");
-
-  const reply="Thanks for sharing that! Tell me a little more.";
-
-  addMessage("saathi",reply);
-
-  try{
-   await saveMessage("saathi",reply);
-  }catch(error){
-   console.error(error);
-   status("Reply could not be saved.");
-  }
-
-  input.disabled=false;
-  input.focus();
-  sending=false;
- },animated?1000:300);
-};
-
-window.clearChat=async function(){
- if(!currentUser)return;
-
- if(!confirm("Are you sure you want to delete your chat history?")){
-  return;
- }
-
- try{
-  status("Clearing chat...");
-  const ref=collection(db,"users",currentUser.uid,"messages");
-  const snap=await getDocs(ref);
-
-  for(const item of snap.docs){
-   await deleteDoc(item.ref);
-  }
-
-  $("messages").innerHTML="";
-  addMessage("saathi",
-   "Hello! I'm "+saathi.name+
-   ". Your new conversation starts here.");
-
-  status("Chat history cleared.");
- }catch(error){
-  console.error(error);
-  status("Could not clear chat: "+error.message);
+  saathi=null;
+  show("loginScreen");
+ }catch(e){
+  alert(e.message);
  }
 };
 
 window.toggleSettings=function(){
- const panel=$("settingsPanel");
- const button=$("settingsButton");
- const opening=panel.classList.contains("hidden");
-
- panel.classList.toggle("hidden");
- button.setAttribute("aria-expanded",String(opening));
+ $("settings").classList.toggle("hidden");
 };
 
-window.applySettings=function(){
- const shape=$("bubbleShape").value;
- const radius=
-  shape==="square"?"5px":
-  shape==="pill"?"30px":
-  "18px 18px 4px 18px";
+function applySettings(s){
+ document.documentElement.style.setProperty("--bubble",s.bubble);
+ $("chatBox").style.background=s.chat;
+ document.querySelectorAll(".msg").forEach(el=>{
+  el.style.borderRadius=s.shape;
+  el.style.fontSize=s.size;
+  el.style.fontFamily=s.font;
+ });
+}
 
- document.documentElement.style.setProperty(
-  "--userBubble",$("bubbleColor").value
- );
- document.documentElement.style.setProperty(
-  "--chatBg",$("backgroundColor").value
- );
- document.documentElement.style.setProperty(
-  "--userRadius",radius
- );
- document.documentElement.style.setProperty(
-  "--chatFontSize",$("fontSize").value
- );
- document.documentElement.style.setProperty(
-  "--chatFontFamily",$("fontStyle").value
- );
-
- saveSettings();
-};
-
-function saveSettings(){
- const settings={
-  color:$("bubbleColor").value,
-  bg:$("backgroundColor").value,
+window.saveSettings=function(){
+ const s={
+  bubble:$("bubbleColor").value,
+  chat:$("chatColor").value,
   shape:$("bubbleShape").value,
   size:$("fontSize").value,
-  font:$("fontStyle").value,
-  typing:$("typingAnimation").value
+  font:$("fontStyle").value
  };
 
- try{
-  localStorage.setItem("saathiSettings",JSON.stringify(settings));
- }catch(error){}
-}
-
-window.resetSettings=function(){
- $("bubbleColor").value="#8952d9";
- $("backgroundColor").value="#100c1b";
- $("bubbleShape").value="rounded";
- $("fontSize").value="15px";
- $("fontStyle").value="Arial";
- $("typingAnimation").value="on";
- applySettings();
+ localStorage.setItem("saathiSettings",JSON.stringify(s));
+ applySettings(s);
+ $("settings").classList.add("hidden");
 };
 
-function loadSettings(){
+window.resetSettings=function(){
+ localStorage.removeItem("saathiSettings");
+ $("bubbleColor").value="#8b35ce";
+ $("chatColor").value="#100b19";
+ $("bubbleShape").value="17px";
+ $("fontSize").value="16px";
+ $("fontStyle").value="Arial";
+ applySettings({
+  bubble:"#8b35ce",chat:"#100b19",
+  shape:"17px",size:"16px",font:"Arial"
+ });
+};
+
+const saved=localStorage.getItem("saathiSettings");
+if(saved){
  try{
-  const s=JSON.parse(localStorage.getItem("saathiSettings"));
-  if(!s)return;
-
-  if(s.color)$("bubbleColor").value=s.color;
-  if(s.bg)$("backgroundColor").value=s.bg;
-  if(s.shape)$("bubbleShape").value=s.shape;
-  if(s.size)$("fontSize").value=s.size;
-  if(s.font)$("fontStyle").value=s.font;
-  if(s.typing)$("typingAnimation").value=s.typing;
-
-  applySettings();
- }catch(error){}
+  const s=JSON.parse(saved);
+  $("bubbleColor").value=s.bubble;
+  $("chatColor").value=s.chat;
+  $("bubbleShape").value=s.shape;
+  $("fontSize").value=s.size;
+  $("fontStyle").value=s.font;
+  applySettings(s);
+ }catch(e){}
 }
 
-loadSettings();
-
-getRedirectResult(auth).catch(error=>{
- console.error(error);
- status("Google login error: "+error.message);
-});
-
-onAuthStateChanged(auth,async user=>{
- currentUser=user;
-
- $("loginBtn").classList.toggle("hidden",!!user);
- $("logoutBtn").classList.toggle("hidden",!user);
-
- if(!user){
-  $("accountEmail").textContent="Not signed in";
-  saathi=null;
-  status("Please sign in with Google.");
-  return;
- }
-
- $("accountEmail").textContent=user.email || "Signed in";
- status("Loading your account...");
-
- await loadProfile();
-
- if(saathi){
-  await loadChat();
- }
-});
 </script>
-
 </body>
 </html>
+
 
 
 
