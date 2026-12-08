@@ -15,6 +15,9 @@
  --userBubble:#8952d9;
  --saathiBubble:#29213a;
  --chatBg:#100c1b;
+ --userRadius:18px 18px 4px 18px;
+ --chatFontSize:15px;
+ --chatFontFamily:Arial,sans-serif;
 }
 *{box-sizing:border-box}
 body{
@@ -59,6 +62,7 @@ input,select{
 }
 .center{text-align:center}
 .hidden{display:none!important}
+
 #chatLayout{
  max-width:850px;margin:20px auto;
  border:1px solid #7652a5;border-radius:18px;
@@ -73,6 +77,14 @@ input,select{
 }
 .chatHeader h3{margin:0}
 .chatHeader p{margin:4px 0;font-size:12px}
+.chatIdentity{flex:1;min-width:0}
+.settingsButton{
+ width:43px;height:43px;flex-shrink:0;
+ border:1px solid #7652a5;border-radius:12px;
+ background:#38264f;color:white;font-size:22px;
+}
+.settingsButton:hover{background:#553779}
+
 #messages{
  height:390px;overflow-y:auto;padding:18px;
  background:var(--chatBg);
@@ -82,8 +94,11 @@ input,select{
  line-height:1.5;overflow-wrap:anywhere;
 }
 .user{
- margin-left:auto;background:var(--userBubble);
- border-radius:18px 18px 4px 18px;
+ margin-left:auto;
+ background:var(--userBubble);
+ border-radius:var(--userRadius);
+ font-size:var(--chatFontSize);
+ font-family:var(--chatFontFamily);
 }
 .saathi{
  margin-right:auto;background:var(--saathiBubble);
@@ -108,11 +123,14 @@ input,select{
 }
 .settings h3{margin-top:0}
 .settingGrid{
- display:grid;grid-template-columns:1fr 1fr;gap:14px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
 }
 .settingGrid label{margin-top:8px}
 .small{font-size:12px;color:#a99bb9}
 footer{text-align:center;padding:25px;color:#8f829f}
+
 @media(max-width:550px){
  header{padding:14px;flex-wrap:wrap;gap:12px}
  .logo{font-size:17px}
@@ -139,7 +157,6 @@ footer{text-align:center;padding:25px;color:#8f829f}
 
 <main>
 
-<!-- HOME -->
 <section id="home">
  <div class="center">
   <h1>Your World. <span>Your Saathi.</span></h1>
@@ -181,7 +198,6 @@ footer{text-align:center;padding:25px;color:#8f829f}
  </div>
 </section>
 
-<!-- PROFILE -->
 <section id="profile" class="hidden">
  <div class="card center">
   <h2>Your Saathi Profile</h2>
@@ -193,41 +209,29 @@ footer{text-align:center;padding:25px;color:#8f829f}
  </div>
 </section>
 
-<!-- CHAT -->
 <section id="chat" class="hidden">
  <div id="chatLayout">
 
   <div class="chatHeader">
    <img id="chatPhoto" alt="Saathi">
-   <div>
+
+   <div class="chatIdentity">
     <h3 id="chatName">Your Saathi</h3>
     <p>Virtual AI companion · Demo mode</p>
    </div>
+
+   <button class="settingsButton"
+    id="settingsButton"
+    onclick="toggleSettings()"
+    aria-label="Customize chat"
+    aria-expanded="false">⚙️</button>
   </div>
 
-  <div id="messages">
-   <div class="message saathi">
-    Hello! I'm your virtual Saathi. What would you like to talk about today?
-   </div>
-  </div>
-
-  <div id="typing" class="typing hidden">
-   Saathi is typing...
-  </div>
-
-  <div class="chatInput">
-   <input id="messageInput" maxlength="1000"
-    placeholder="Write a message..."
-    onkeydown="if(event.key==='Enter')sendMessage()">
-   <button onclick="sendMessage()">Send</button>
-  </div>
-
-  <div class="settings">
-   <h3>⚙ Customize Your Chat</h3>
-   <p class="small">These settings change your messages only. Saathi's bubbles remain fixed.</p>
+  <div id="settingsPanel" class="settings hidden">
+   <h3>Customize Your Chat ✨</h3>
+   <p class="small">These settings customize your messages only. Saathi's bubbles remain fixed.</p>
 
    <div class="settingGrid">
-
     <div>
      <label>Your Bubble Colour</label>
      <input type="color" id="bubbleColor" value="#8952d9"
@@ -276,10 +280,28 @@ footer{text-align:center;padding:25px;color:#8f829f}
       <option value="off">Off</option>
      </select>
     </div>
-
    </div>
 
-   <button class="secondary" onclick="resetSettings()">Reset Customization</button>
+   <button class="secondary" onclick="resetSettings()">
+    Reset Customization
+   </button>
+  </div>
+
+  <div id="messages">
+   <div class="message saathi">
+    Hello! I'm your virtual Saathi. What would you like to talk about today?
+   </div>
+  </div>
+
+  <div id="typing" class="typing hidden">
+   Saathi is typing...
+  </div>
+
+  <div class="chatInput">
+   <input id="messageInput" maxlength="1000"
+    placeholder="Write a message..."
+    onkeydown="if(event.key==='Enter')sendMessage()">
+   <button onclick="sendMessage()">Send</button>
   </div>
 
  </div>
@@ -302,10 +324,20 @@ function showPage(page){
  ["home","profile","chat"].forEach(id=>{
   $(id).classList.toggle("hidden",id!==page);
  });
+
  if(page==="chat" && !saathi){
   showPage("home");
   alert("Please create your Saathi first.");
  }
+}
+
+function toggleSettings(){
+ const panel=$("settingsPanel");
+ const button=$("settingsButton");
+ const isOpening=panel.classList.contains("hidden");
+
+ panel.classList.toggle("hidden");
+ button.setAttribute("aria-expanded",String(isOpening));
 }
 
 $("photo").addEventListener("change",function(e){
@@ -316,6 +348,7 @@ $("photo").addEventListener("change",function(e){
   alert("Please select an image.");
   return;
  }
+
  if(file.size>5*1024*1024){
   alert("Please choose an image smaller than 5 MB.");
   this.value="";
@@ -323,6 +356,7 @@ $("photo").addEventListener("change",function(e){
  }
 
  if(selectedPhoto)URL.revokeObjectURL(selectedPhoto);
+
  selectedPhoto=URL.createObjectURL(file);
  $("preview").src=selectedPhoto;
  $("preview").style.display="block";
@@ -330,6 +364,7 @@ $("photo").addEventListener("change",function(e){
 
 function createSaathi(){
  const name=$("name").value.trim();
+
  if(!name){
   alert("Please enter a name.");
   return;
@@ -345,6 +380,7 @@ function createSaathi(){
 
  $("profileName").textContent=saathi.name;
  $("chatName").textContent=saathi.name;
+
  $("profileDetails").textContent=
   saathi.personality+" · "+saathi.appearance+
   " · "+(saathi.interests||"No interests added");
@@ -360,6 +396,8 @@ function createSaathi(){
  }
 
  $("messages").innerHTML="";
+ chatHistory=[];
+
  addMessage("saathi","Hello! I'm "+name+
   ". I'm your virtual AI companion. What shall we talk about?");
 
@@ -370,6 +408,7 @@ function addMessage(type,text){
  const div=document.createElement("div");
  div.className="message "+type;
  div.textContent=text;
+
  $("messages").appendChild(div);
  $("messages").scrollTop=$("messages").scrollHeight;
 }
@@ -377,7 +416,9 @@ function addMessage(type,text){
 function sendMessage(){
  const input=$("messageInput");
  const text=input.value.trim();
+
  if(!text)return;
+
  if(!saathi){
   alert("Create your Saathi first.");
   return;
@@ -394,12 +435,16 @@ function sendMessage(){
  }
 
  // Demo response only. Not connected to Gemini yet.
+ const delay=$("typingAnimation").value==="on"?1000:300;
+
  setTimeout(()=>{
   $("typing").classList.add("hidden");
+
   const reply="Thanks for sharing that! Tell me a little more.";
+
   addMessage("saathi",reply);
   chatHistory.push({role:"saathi",text:reply});
- },$("typingAnimation").value==="on"?1000:300);
+ },delay);
 }
 
 function applySettings(){
@@ -407,19 +452,16 @@ function applySettings(){
  const bg=$("backgroundColor").value;
  const shape=$("bubbleShape").value;
 
+ const radius=
+  shape==="square"?"5px":
+  shape==="pill"?"30px":
+  "18px 18px 4px 18px";
+
  document.documentElement.style.setProperty("--userBubble",color);
  document.documentElement.style.setProperty("--chatBg",bg);
-
- document.querySelectorAll(".user").forEach(el=>{
-  el.style.borderRadius=
-   shape==="square"?"5px":
-   shape==="pill"?"30px":"18px 18px 4px 18px";
- });
-
- document.querySelectorAll(".message").forEach(el=>{
-  el.style.fontSize=$("fontSize").value;
-  el.style.fontFamily=$("fontStyle").value;
- });
+ document.documentElement.style.setProperty("--userRadius",radius);
+ document.documentElement.style.setProperty("--chatFontSize",$("fontSize").value);
+ document.documentElement.style.setProperty("--chatFontFamily",$("fontStyle").value);
 
  saveSettings();
 }
@@ -433,6 +475,7 @@ function saveSettings(){
   font:$("fontStyle").value,
   typing:$("typingAnimation").value
  };
+
  try{
   localStorage.setItem("saathiSettings",JSON.stringify(settings));
  }catch(e){}
@@ -446,9 +489,6 @@ function resetSettings(){
  $("fontStyle").value="Arial";
  $("typingAnimation").value="on";
 
- document.querySelectorAll(".user").forEach(el=>{
-  el.style.borderRadius="18px 18px 4px 18px";
- });
  applySettings();
 }
 
@@ -456,12 +496,14 @@ function loadSettings(){
  try{
   const s=JSON.parse(localStorage.getItem("saathiSettings"));
   if(!s)return;
-  $("bubbleColor").value=s.color;
-  $("backgroundColor").value=s.bg;
-  $("bubbleShape").value=s.shape;
-  $("fontSize").value=s.size;
-  $("fontStyle").value=s.font;
-  $("typingAnimation").value=s.typing;
+
+  if(s.color)$("bubbleColor").value=s.color;
+  if(s.bg)$("backgroundColor").value=s.bg;
+  if(s.shape)$("bubbleShape").value=s.shape;
+  if(s.size)$("fontSize").value=s.size;
+  if(s.font)$("fontStyle").value=s.font;
+  if(s.typing)$("typingAnimation").value=s.typing;
+
   applySettings();
  }catch(e){}
 }
@@ -471,5 +513,6 @@ loadSettings();
 
 </body>
 </html>
+
 
 
